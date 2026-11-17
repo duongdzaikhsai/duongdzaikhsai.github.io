@@ -1,0 +1,33 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/index_src.html",
+      "destination": "/404"
+    },
+    {
+      "source": "/style_src.css",
+      "destination": "/404"
+    },
+    {
+      "source": "/script_src.js",
+      "destination": "/404"
+    },
+    {
+      "source": "/404_src.html",
+      "destination": "/404"
+    },
+    {
+      "source": "/guard_src.js",
+      "destination": "/404"
+    },
+    {
+      "source": "/build.py",
+      "destination": "/404"
+    },
+    {
+      "source": "/leave_sv.py",
+      "destination": "/404"
+    }
+  ]
+}

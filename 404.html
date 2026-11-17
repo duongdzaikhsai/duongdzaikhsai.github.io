@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>@daiduong</title>
+    <meta name="description" content="trang này không tồn tại" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="404 · daiduong" />
+    <meta property="og:description" content="lạc đường rồi à ?" />
+    <meta property="og:image" content="https://daiduong.baby/anh.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/x-icon" href="/dun.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Nunito:wght@700;800&family=Dancing+Script:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- dùng đường dẫn tuyệt đối (bắt đầu bằng /) vì trang 404 có thể được mở ở bất kỳ đường dẫn nào -->
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/guard.js"></script>
+
+    <style>
+      .stage.nf-stage {
+        width: min(520px, 100%);
+      }
+      .nf {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+        padding: 34px 26px 28px;
+      }
+      .nf > * {
+        animation: slidein 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .nf > :nth-child(1) {
+        animation-delay: 0.15s;
+      }
+      .nf > :nth-child(2) {
+        animation-delay: 0.25s;
+      }
+      .nf > :nth-child(3) {
+        animation-delay: 0.35s;
+      }
+      .nf > :nth-child(4) {
+        animation-delay: 0.45s;
+      }
+      .nf > :nth-child(5) {
+        animation-delay: 0.55s;
+      }
+      .nf > :nth-child(6) {
+        animation-delay: 0.65s;
+      }
+      .nf .love-heart {
+        width: 28px;
+        height: 28px;
+      }
+      .nf-num {
+        font-family: "Rubik Bubbles", "Nunito", sans-serif;
+        font-size: 6.2rem;
+        line-height: 1;
+        animation:
+          slidein 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both,
+          flicker 1.8s ease-in-out 1s infinite;
+        text-shadow:
+          0 0 18px rgba(255, 255, 255, 0.6),
+          0 0 38px rgba(255, 95, 210, 0.5);
+      }
+      .nf-lab {
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+      .nf-sub {
+        max-width: 100%;
+        font-size: 0.82rem;
+        font-weight: 700;
+        opacity: 0.7;
+        overflow-wrap: anywhere;
+      }
+      .nf-sub b {
+        font-weight: 800;
+        opacity: 1;
+      }
+      .nf .btn {
+        margin-top: 14px;
+        padding: 9px 22px;
+        font-size: 0.85rem;
+      }
+      .nf-time {
+        margin-top: 8px;
+        font-size: 0.68rem;
+        font-weight: 800;
+        opacity: 0.5;
+        letter-spacing: 0.06em;
+      }
+      @media (max-width: 520px) {
+        .nf {
+          padding: 24px 16px 20px;
+        }
+        .nf-num {
+          font-size: 4.4rem;
+        }
+        .nf-lab {
+          font-size: 0.82rem;
+        }
+        .nf-sub {
+          font-size: 0.72rem;
+        }
+        .nf .btn {
+          font-size: 0.78rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bg"></div>
+    <canvas id="particles"></canvas>
+    <canvas id="click-stars"></canvas>
+
+    <div class="hero">
+      <main class="stage nf-stage">
+        <div class="card-glow in" data-m>
+          <section class="card" data-tilt>
+            <div class="spot"></div>
+            <div class="nf">
+              <svg class="love-heart" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                />
+              </svg>
+              <div class="nf-num">404</div>
+              <div class="nf-lab">LẠC ĐƯỜNG RỒI À ?</div>
+              <div class="nf-sub">trang <b id="path">này</b> không tồn tại</div>
+              <a class="btn" href="/" data-magnet>về trang chủ</a>
+              <div class="nf-time" id="count"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // hiện đường dẫn người dùng vừa gõ (dùng textContent nên an toàn, không bị chèn HTML)
+      (function () {
+        var p = decodeURIComponent(location.pathname + location.search);
+        if (p.length > 60) p = p.slice(0, 57) + "...";
+        document.getElementById("path").textContent = p;
+      })();
+
+      // tự quay về trang chủ sau 15 giây, rê chuột / chạm vào thì tạm dừng
+      (function () {
+        var left = 15,
+          el = document.getElementById("count"),
+          paused = false;
+        function paint() {
+          el.textContent = paused
+            ? "đã tạm dừng đếm ngược"
+            : "tự quay về sau " + left + " giây";
+        }
+        paint();
+        var card = document.querySelector(".card-glow");
+        card.addEventListener("mouseenter", function () {
+          paused = true;
+          paint();
+        });
+        card.addEventListener("mouseleave", function () {
+          paused = false;
+          paint();
+        });
+        setInterval(function () {
+          if (paused || document.hidden) return;
+          if (--left <= 0) location.replace("/");
+          else paint();
+        }, 1000);
+      })();
+
+      // nghiêng 3D + đèn rọi theo chuột (giống các card ở trang chính)
+      (function () {
+        var glow = document.querySelector(".card-glow"),
+          card = glow.querySelector(".card"),
+          MAX = 9,
+          cur = { x: 0, y: 0, s: 1 },
+          tgt = { x: 0, y: 0, s: 1 },
+          raf = 0;
+        function step() {
+          cur.x += (tgt.x - cur.x) * 0.08;
+          cur.y += (tgt.y - cur.y) * 0.08;
+          cur.s += (tgt.s - cur.s) * 0.08;
+          var idle =
+            Math.abs(tgt.x - cur.x) < 0.01 &&
+            Math.abs(tgt.y - cur.y) < 0.01 &&
+            Math.abs(tgt.s - cur.s) < 0.0005;
+          if (idle && tgt.s === 1 && !tgt.x && !tgt.y) {
+            glow.style.transform = "";
+            raf = 0;
+            return;
+          }
+          glow.style.transform =
+            "perspective(900px) rotateX(" +
+            cur.x.toFixed(2) +
+            "deg) rotateY(" +
+            cur.y.toFixed(2) +
+            "deg) scale3d(" +
+            cur.s.toFixed(3) +
+            "," +
+            cur.s.toFixed(3) +
+            ",1)";
+          raf = idle ? 0 : requestAnimationFrame(step);
+        }
+        glow.addEventListener("mousemove", function (e) {
+          var r = glow.getBoundingClientRect();
+          var x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+          var y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+          tgt.x = (0.5 - y) * MAX * 2;
+          tgt.y = (x - 0.5) * MAX * 2;
+          tgt.s = 1.018;
+          card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+          card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+          if (!raf) raf = requestAnimationFrame(step);
+        });
+        glow.addEventListener("mouseleave", function () {
+          tgt.x = 0;
+          tgt.y = 0;
+          tgt.s = 1;
+          if (!raf) raf = requestAnimationFrame(step);
+        });
+      })();
+
+      // nút bị hút theo chuột
+      (function () {
+        var b = document.querySelector("[data-magnet]");
+        b.addEventListener("mousemove", function (e) {
+          var r = b.getBoundingClientRect();
+          b.style.transform =
+            "translate(" +
+            (e.clientX - r.left - r.width / 2) * 0.35 +
+            "px," +
+            (e.clientY - r.top - r.height / 2) * 0.35 +
+            "px)";
+        });
+        b.addEventListener("mouseleave", function () {
+          b.style.transform = "";
+        });
+      })();
+
+      // tuyết rơi
+      (function () {
+        var c = document.getElementById("particles"),
+          x = c.getContext("2d"),
+          W,
+          H,
+          d,
+          F = [],
+          last = 0,
+          s = document.createElement("canvas");
+        s.width = s.height = 64;
+        var g = s.getContext("2d"),
+          r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        r.addColorStop(0, "rgba(255,255,255,1)");
+        r.addColorStop(0.35, "rgba(255,255,255,.85)");
+        r.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = r;
+        g.beginPath();
+        g.arc(32, 32, 32, 0, 7);
+        g.fill();
+        function mk(init) {
+          var z = Math.pow(Math.random(), 1.6);
+          return {
+            x: Math.random() * W,
+            y: init ? Math.random() * H : -10 - Math.random() * 40,
+            r: 1.2 + z * 4.2,
+            vy: 22 + z * 58,
+            sw: 10 + Math.random() * 26,
+            f: 0.4 + Math.random() * 0.9,
+            p: Math.random() * 6.28,
+            a: 0.35 + z * 0.55,
+          };
+        }
+        function rs() {
+          d = Math.min(devicePixelRatio || 1, 2);
+          W = innerWidth;
+          H = innerHeight;
+          c.width = Math.floor(W * d);
+          c.height = Math.floor(H * d);
+          var n = Math.max(50, Math.min(260, Math.round((W * H) / 9000)));
+          while (F.length < n) F.push(mk(true));
+          F.length = n;
+        }
+        rs();
+        addEventListener("resize", rs);
+        (function fr(t) {
+          var dt = Math.min((t - (last || t)) / 1000, 0.05);
+          last = t;
+          x.setTransform(d, 0, 0, d, 0, 0);
+          x.clearRect(0, 0, W, H);
+          var w = Math.sin(t / 4000) * 14;
+          F.forEach(function (f) {
+            f.y += f.vy * dt;
+            f.p += f.f * dt;
+            f.x += (Math.sin(f.p) * f.sw + w) * dt;
+            if (f.y - f.r > H) Object.assign(f, mk(false));
+            if (f.x < -20) f.x = W + 20;
+            else if (f.x > W + 20) f.x = -20;
+            x.globalAlpha = f.a;
+            x.drawImage(s, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+          });
+          requestAnimationFrame(fr);
+        })(0);
+      })();
+
+      // sao bay khi click (chuột trái / phải)
+      (function () {
+        var cv = document.getElementById("click-stars"),
+          ctx = cv.getContext("2d"),
+          dpr = 1,
+          stars = [],
+          rings = [],
+          anim = 0;
+        function rs() {
+          dpr = Math.min(devicePixelRatio || 1, 2);
+          cv.width = Math.floor(innerWidth * dpr);
+          cv.height = Math.floor(innerHeight * dpr);
+        }
+        rs();
+        addEventListener("resize", rs);
+        function shape(x, y, n, R, r, rot) {
+          ctx.beginPath();
+          for (var i = 0; i < n * 2; i++) {
+            var rad = i % 2 ? r : R,
+              a = rot + (i * Math.PI) / n;
+            var px = x + Math.cos(a) * rad,
+              py = y + Math.sin(a) * rad;
+            i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+          }
+          ctx.closePath();
+        }
+        function burst(x, y) {
+          rings.push({
+            x: x,
+            y: y,
+            r: 3,
+            max: 24 + Math.random() * 5,
+            life: 1,
+          });
+          for (var i = 0; i < 12; i++) {
+            var a = (i / 12) * Math.PI * 2 + (Math.random() - 0.5) * 0.12,
+              sp = 2 + Math.random() * 1.5,
+              size = 6.2 + Math.random() * 3.4,
+              sp4 = Math.random() < 0.75 ? 4 : 5;
+            stars.push({
+              x: x + Math.cos(a) * 3,
+              y: y + Math.sin(a) * 3,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp,
+              size: size,
+              inner: size * (sp4 === 4 ? 0.3 : 0.44),
+              n: sp4,
+              rot: Math.random() * 6.28,
+              rs: (Math.random() - 0.5) * 0.25,
+              life: 1,
+              decay: 0.024 + Math.random() * 0.01,
+            });
+          }
+          if (!anim) anim = requestAnimationFrame(loop);
+        }
+        function loop() {
+          if (!stars.length && !rings.length) {
+            ctx.clearRect(0, 0, cv.width, cv.height);
+            anim = 0;
+            return;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, innerWidth, innerHeight);
+          for (var i = rings.length - 1; i >= 0; i--) {
+            var g = rings[i];
+            g.r += (g.max - g.r) * 0.16;
+            g.life -= 0.05;
+            if (g.life <= 0) {
+              rings.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, g.r, 0, 6.28);
+            ctx.strokeStyle = "#fff";
+            ctx.globalAlpha = g.life * 0.45;
+            ctx.stroke();
+            ctx.restore();
+          }
+          for (var j = stars.length - 1; j >= 0; j--) {
+            var s = stars[j];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vx *= 0.92;
+            s.vy *= 0.92;
+            s.rot += s.rs;
+            s.life -= s.decay;
+            if (s.life <= 0) {
+              stars.splice(j, 1);
+              continue;
+            }
+            var k = 0.3 + 0.7 * s.life;
+            ctx.save();
+            ctx.fillStyle = "#fff";
+            ctx.globalAlpha = s.life;
+            ctx.shadowColor = "rgba(255,255,255,.9)";
+            ctx.shadowBlur = 6;
+            shape(s.x, s.y, s.n, s.size * k, s.inner * k, s.rot);
+            ctx.fill();
+            ctx.restore();
+          }
+          anim = requestAnimationFrame(loop);
+        }
+        addEventListener(
+          "pointerdown",
+          function (e) {
+            if (e.button === 0 || e.button === 2) burst(e.clientX, e.clientY);
+          },
+          true,
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+# Không upload file mã nguồn gốc lên server
+index_src.html
+style_src.css
+script_src.js
+404_src.html
+guard_src.js
+build.py
+leave_sv.py
+*.py
+_obf_*
+local
+node_modules
+package.json
+package-lock.json
+.git

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@daiduong</title>
+    <!-- Embed khi gửi link trên Discord / Facebook / Telegram -->
+    <meta name="description" content="dai duong" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://daiduong.baby/" />
+    <meta property="og:title" content="daiduong" />
+    <meta property="og:description" content="dai duong" />
+    <meta property="og:image" content="https://daiduong.baby/anh.png" />
+    <meta property="og:image:alt" content="daiduong" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="daiduong" />
+    <meta name="twitter:description" content="dai duong" />
+    <meta name="twitter:image" content="https://daiduong.baby/anh.png" />
+    <link rel="icon" type="image/x-icon" href="dun.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik+Bubbles&family=Nunito:wght@700;800&family=Dancing+Script:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- chặn chuột phải / phím tắt / devtools (chạy sớm, không dùng defer) -->
+    <script src="guard.js"></script>
+  </head>
+  <body>
+    <div id="dt-toast" role="alert">
+      <i></i>
+      <div><b>Access denied</b><span>Developer tools are disabled.</span></div>
+    </div>
+    <div id="enter">
+      <div class="ent">
+        <span id="typed"></span><small id="hint">có chịu vào chưa ?</small>
+      </div>
+    </div>
+    <div id="bg"></div>
+    <canvas id="particles"></canvas>
+    <canvas id="trail"></canvas>
+    <canvas id="click-stars"></canvas>
+
+    <div class="hero">
+      <main class="stage">
+        <div class="card-glow" data-m>
+          <section class="card" id="card" data-tilt>
+            <div class="spot"></div>
+            <div class="top">
+              <div class="avatar-wrap" data-m>
+                <svg class="aframe" viewBox="0 0 100 100" aria-hidden="true">
+                  <rect
+                    class="track"
+                    x="1.5"
+                    y="1.5"
+                    width="97"
+                    height="97"
+                    rx="13"
+                  />
+                  <rect
+                    class="run"
+                    x="1.5"
+                    y="1.5"
+                    width="97"
+                    height="97"
+                    rx="13"
+                    pathLength="100"
+                  />
+                </svg>
+                <div class="avatar" id="avatar"></div>
+              </div>
+              <div class="info">
+                <div class="nameline" data-m>
+                  <h1 class="name" id="name">...</h1>
+                  <div class="badges" id="badges"></div>
+                </div>
+                <div class="bio" id="bio" data-m></div>
+                <div class="socials" id="socials" data-m></div>
+              </div>
+            </div>
+            <div class="bottom" data-m>
+              <div class="chips" id="chips">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm.5-13H11v6l5.250 3.150.750-1.230-4.500-2.670V7Z"
+                  /></svg
+                ><span id="clock">00:00:00</span>
+              </div>
+              <div class="right">
+                <span title="2,305 người xem"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 5C6.500 5 2.200 9 1 12c1.200 3 5.500 7 11 7s9.800-4 11-7c-1.200-3-5.500-7-11-7Zm0 11.500a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9Zm0-7a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Z"
+                    /></svg
+                  ><b id="views">2,305</b></span
+                >
+                <i class="sep"></i>
+                <span class="loc"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2a7 7 0 0 0-7 7c0 5.200 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7Zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5Z"
+                    /></svg
+                  ><span id="loc"></span
+                ></span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="card-glow" data-m>
+          <section class="card" data-tilt>
+            <div class="spot"></div>
+            <div class="sub-row">
+              <div class="sub-box srv" data-m id="server" style="display: none">
+                <div class="srv-icon" id="srv-icon"></div>
+                <div class="srv-info">
+                  <div class="srv-name" id="srv-name">Loading...</div>
+                  <div class="srv-meta">
+                    <span
+                      ><i class="srv-dot on"></i
+                      ><b id="srv-online">0</b> Online</span
+                    >
+                    <span
+                      ><i class="srv-dot off"></i
+                      ><b id="srv-members">0</b> Members</span
+                    >
+                  </div>
+                </div>
+                <a
+                  class="btn join"
+                  id="srv-join"
+                  href="#"
+                  target="_blank"
+                  rel="noopener"
+                  data-magnet
+                  >Join</a
+                >
+              </div>
+              <a
+                class="sub-box dc"
+                data-m
+                id="dcard"
+                href="#"
+                target="_blank"
+                rel="noopener"
+              >
+                <div class="dc-av">
+                  <img id="dc-avatar" alt="" /><img
+                    class="dc-deco"
+                    id="dc-deco"
+                    alt=""
+                    hidden
+                  /><i class="dc-st" id="dc-status"></i>
+                </div>
+                <div class="dc-info">
+                  <div class="dc-nameline">
+                    <span class="dc-name" id="dc-name">...</span
+                    ><span class="dc-tag" id="dc-tag" hidden
+                      ><img id="dc-tag-img" alt="" /><span
+                        id="dc-tag-text"
+                      ></span
+                    ></span>
+                  </div>
+                  <div class="dc-act" id="dc-act">Offline</div>
+                  <div class="dc-dots" id="dc-dots"></div>
+                </div>
+                <div class="dc-art" id="dc-art" hidden>
+                  <div class="dc-art-main" id="dc-art-main"></div>
+                  <img class="dc-art-small" id="dc-art-small" alt="" hidden />
+                </div>
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="love-sec">
+      <div class="card-glow" id="love-glow" data-sm>
+        <section class="card" data-tilt>
+          <div class="spot"></div>
+          <div class="love">
+            <div class="love-av" data-sm>
+              <svg class="aframe" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="track" cx="50" cy="50" r="49" />
+                <circle
+                  class="run"
+                  cx="50"
+                  cy="50"
+                  r="49"
+                  pathLength="100"
+                /></svg
+              ><img
+                src="https://i.pinimg.com/736x/02/6a/05/026a051c35bc094cb269ac8099c8639b.jpg"
+                alt=""
+                onerror="this.style.visibility = 'hidden'"
+              />
+            </div>
+            <div class="love-mid" data-sm>
+              <svg class="love-heart" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                />
+              </svg>
+              <div class="love-num" id="love-days">0</div>
+              <div class="love-lab">ngày yêu nhau</div>
+              <div class="love-time" id="love-time">00 giờ 00 phút 00 giây</div>
+            </div>
+            <div class="love-av" data-sm>
+              <svg class="aframe" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="track" cx="50" cy="50" r="49" />
+                <circle
+                  class="run"
+                  cx="50"
+                  cy="50"
+                  r="49"
+                  pathLength="100"
+                /></svg
+              ><img
+                src="https://i.pinimg.com/736x/5f/a2/94/5fa29409c3902e650fd441610e195567.jpg"
+                alt=""
+                onerror="this.style.visibility = 'hidden'"
+              />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="card-glow" id="weather-glow" data-sm>
+        <section class="card" data-tilt>
+          <div class="spot"></div>
+          <div class="wx">
+            <div class="wx-ico" id="wx-icon" data-sm></div>
+            <div class="wx-main" data-sm>
+              <div class="wx-city">HÀ NỘI</div>
+              <div class="wx-temp" id="wx-temp">--°</div>
+              <div class="wx-desc" id="wx-desc">Đang tải...</div>
+            </div>
+            <div class="wx-stats" data-sm>
+              <div><span>Cảm giác</span><b id="wx-feels">--</b></div>
+              <div><span>Độ ẩm</span><b id="wx-hum">--</b></div>
+              <div><span>Gió</span><b id="wx-wind">--</b></div>
+              <div><span>Thấp / Cao</span><b id="wx-range">--</b></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="cd-row">
+        <div class="card-glow" id="exam-glow" data-sm>
+          <section class="card" data-tilt>
+            <div class="spot"></div>
+            <div class="cd">
+              <div class="cd-tag" data-sm>
+                <svg class="cd-ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3 1.5 8.5 12 14l8.5-4.45V16h2V8.5L12 3Z" />
+                  <path
+                    d="M6 12.6V17c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4L12 16l-6-3.4Z"
+                  /></svg
+                ><span>THI THPT QG</span>
+              </div>
+              <div class="cd-num" id="exam-days" data-sm>0</div>
+              <div class="cd-lab" data-sm>ngày nữa</div>
+              <div class="cd-time" id="exam-time" data-sm>
+                00 giờ 00 phút 00 giây
+              </div>
+              <div class="cd-date" data-sm>11/06/2027</div>
+            </div>
+          </section>
+        </div>
+
+        <div class="card-glow" id="bday-glow" data-sm>
+          <section class="card" data-tilt>
+            <div class="spot"></div>
+            <div class="cd">
+              <div class="cd-tag" data-sm>
+                <svg class="cd-ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2.5c.9 1.1 1.4 1.9 1.4 2.6a1.4 1.4 0 0 1-2.8 0c0-.7.5-1.5 1.4-2.6Z"
+                  />
+                  <path d="M4 11h16v3.5H4zM5 14.5h14V21H5z" />
+                  <path d="M12 8v3" fill="none" /></svg
+                ><span>SINH NHẬT</span>
+              </div>
+              <div class="cd-num" id="bday-days" data-sm>0</div>
+              <div class="cd-lab" data-sm>ngày nữa</div>
+              <div class="cd-time" id="bday-time" data-sm>
+                00 giờ 00 phút 00 giây
+              </div>
+              <div class="cd-date" data-sm>21/07</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <button id="scroll-hint" type="button" aria-label="Kéo xuống">
+      <span>KÉO XUỐNG</span
+      ><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" />
+      </svg>
+    </button>
+
+    <div id="audio-ui">
+      <button id="mute" aria-label="Bật/tắt nhạc"></button
+      ><input
+        id="vol"
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.5"
+        aria-label="Âm lượng"
+      />
+    </div>
+    <audio id="music" loop preload="auto"></audio>
+    <script src="script.js" defer></script>
+  </body>
+</html>
