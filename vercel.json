@@ -24,10 +24,6 @@
     {
       "source": "/build.py",
       "destination": "/404"
-    },
-    {
-      "source": "/leave_sv.py",
-      "destination": "/404"
     }
   ]
 }

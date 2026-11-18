@@ -317,7 +317,8 @@
         flex-wrap: wrap;
       }
       .name {
-        font-family: "Rubik Bubbles", "Nunito", sans-serif;
+        font-family: "Nunito", sans-serif;
+        font-weight: 800;
         font-size: 2.1rem;
         line-height: 1.1;
         text-shadow: 0 0 14px rgba(255, 255, 255, 0.6);
@@ -327,9 +328,6 @@
         display: flex;
         gap: 5px;
         flex-wrap: wrap;
-      }
-      .name {
-        animation: flicker 1.8s ease-in-out infinite;
       }
       @keyframes flicker {
         0%,
@@ -1298,7 +1296,8 @@
         }
       }
       .love-num {
-        font-family: "Rubik Bubbles", "Nunito", sans-serif;
+        font-family: "Nunito", sans-serif;
+        font-weight: 800;
         font-size: 3.8rem;
         line-height: 1.1;
         font-variant-numeric: tabular-nums;
@@ -1524,7 +1523,8 @@
         opacity: 0.8;
       }
       .wx-temp {
-        font-family: "Rubik Bubbles", "Nunito", sans-serif;
+        font-family: "Nunito", sans-serif;
+        font-weight: 800;
         font-size: 3.2rem;
         line-height: 1.1;
         text-shadow: 0 0 18px rgba(255, 255, 255, 0.55);
@@ -1789,7 +1789,8 @@
         filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
       }
       .cd-num {
-        font-family: "Rubik Bubbles", "Nunito", sans-serif;
+        font-family: "Nunito", sans-serif;
+        font-weight: 800;
         font-size: 3rem;
         line-height: 1.15;
         font-variant-numeric: tabular-nums;

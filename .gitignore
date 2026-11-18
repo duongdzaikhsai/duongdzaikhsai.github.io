@@ -5,7 +5,6 @@ script_src.js
 404_src.html
 guard_src.js
 build.py
-leave_sv.py
 *.py
 _obf_*
 local
