@@ -19,7 +19,7 @@ module.exports = (req, res) => {
 
   res.setHeader("Cache-Control", "no-store");
   res.status(200).json({
-    k: "NzKrTo4vgDr+d3EVf3JV43XID+SAr7iXlOCM50mNN9s=",
-    n: "TA+sWWodxC1THHqK"
+    k: "P4fDpknodCQndmVhCBnUSBt0MKvANMNe3uCMn09geGg=",
+    n: "Rap1c8ojDH3irQ1y"
   });
 };

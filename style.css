@@ -1877,12 +1877,13 @@ canvas,
   -webkit-user-drag: none;
   -webkit-touch-callout: none;
 }
-/* ảnh không nhận chạm/nhấn giữ nên không hiện menu "Lưu ảnh"; thẻ <a> bọc ngoài vẫn bấm được */
 img {
   pointer-events: none;
 }
-/* ô nhập (thanh âm lượng) vẫn dùng được */
 input {
   -webkit-user-select: auto;
   user-select: auto;
+}
+.badge {
+  pointer-events: auto;
 }
