@@ -529,7 +529,6 @@
         font-weight: 800;
         white-space: nowrap;
         overflow: hidden;
-        text-overflow: ellipsis;
       }
       .srv-meta {
         display: flex;
@@ -613,7 +612,6 @@
         font-weight: 800;
         white-space: nowrap;
         overflow: hidden;
-        text-overflow: ellipsis;
       }
       .dc-tag {
         display: inline-flex;
@@ -636,7 +634,6 @@
         font-weight: 800;
         white-space: nowrap;
         overflow: hidden;
-        text-overflow: ellipsis;
       }
       .dc-art {
         cursor: help;
@@ -1877,13 +1874,113 @@ canvas,
   -webkit-user-drag: none;
   -webkit-touch-callout: none;
 }
+/* ảnh không nhận chạm/nhấn giữ nên không hiện menu "Lưu ảnh"; thẻ <a> bọc ngoài vẫn bấm được */
 img {
   pointer-events: none;
 }
+/* ô nhập (thanh âm lượng) vẫn dùng được */
 input {
   -webkit-user-select: auto;
   user-select: auto;
 }
+/* badge là <img> nhưng vẫn cần nhận chuột / chạm để hiện tên */
 .badge {
   pointer-events: auto;
+}
+
+/* ---- bìa card discord (nameplate / hiệu ứng hồ sơ) ---- */
+.dc {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.dc-cover {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.dc-cover img,
+.dc-cover video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dc-cover.plate img,
+.dc-cover.plate video {
+  object-position: right center;
+}
+.dc-cover.effect img {
+  object-position: center top;
+}
+.dc-info {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* ---- card server: banner làm bìa + tag cạnh tên ---- */
+.srv {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.dc-cover.banner img {
+  object-position: center;
+}
+/* phủ tối nhẹ để chữ dễ đọc trên banner */
+.dc-cover.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+.srv-info {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+.srv-info .srv-name {
+  min-width: 0;
+}
+
+/* ---- chữ dài thì chạy ngang ---- */
+.mq-box {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.mq {
+  display: inline-block;
+  animation: mq linear infinite;
+}
+.mq > span {
+  display: inline-block;
+  padding-right: 2.5em; /* khoảng cách giữa 2 lần lặp */
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* chừa chỗ để chữ phát sáng không bị cắt mất */
+.name.mq-box {
+  padding: 8px 0;
+  margin: -8px 0;
+}
+#path.mq-box {
+  display: inline-block;
+  vertical-align: bottom;
+}
+/* không để chữ dài kéo giãn card */
+.hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+.nf-sub {
+  width: 100%;
+}
+.nf-sub #path.mq-box {
+  display: block;
 }

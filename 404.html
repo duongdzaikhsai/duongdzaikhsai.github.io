@@ -148,9 +148,60 @@
       // hiện đường dẫn người dùng vừa gõ (dùng textContent nên an toàn, không bị chèn HTML)
       (function () {
         var p = decodeURIComponent(location.pathname + location.search);
-        if (p.length > 60) p = p.slice(0, 57) + "...";
-        document.getElementById("path").textContent = p;
+        var el = document.getElementById("path");
+        el.textContent = p;
+        marquee(el);
       })();
+
+      // ---- chữ dài quá thì cho chạy ngang (thay cho dấu ...) ----
+      function marquee(el) {
+        const SPEED = 35; // tốc độ chạy (px/giây)
+        let text = el.textContent,
+          key = "";
+        const mo = new MutationObserver(() => {
+          text = el.textContent;
+          key = "";
+          update();
+        });
+        const watch = () =>
+          mo.observe(el, { childList: true, characterData: true, subtree: true });
+        function update() {
+          const k = text + "|" + el.clientWidth;
+          if (!el.clientWidth || k === key) return;
+          key = k;
+          mo.disconnect();
+          const one = document.createElement("span");
+          one.textContent = text;
+          el.replaceChildren(one);
+          const w = one.getBoundingClientRect().width;
+          const box = el.getBoundingClientRect().width;
+          // offsetWidth không bị ảnh hưởng bởi hiệu ứng nghiêng / phóng to của card
+          if (one.offsetWidth > el.clientWidth && w && box) {
+            const track = document.createElement("span");
+            track.className = "mq";
+            const two = one.cloneNode(true);
+            two.setAttribute("aria-hidden", "true");
+            track.append(one, two);
+            el.replaceChildren(track);
+            const dur = Math.max(4, (track.offsetWidth / 2) / SPEED);
+            // giữ nguyên vị trí đang chạy khi nội dung được ghi lại
+            track.style.animationDuration = dur + "s";
+            track.style.animationDelay = -((performance.now() / 1000) % dur) + "s";
+          } else {
+            el.textContent = text;
+          }
+          watch();
+        }
+        el.classList.add("mq-box");
+        watch();
+        new ResizeObserver(update).observe(el);
+        if (document.fonts)
+          document.fonts.ready.then(() => {
+            key = "";
+            update();
+          });
+        update();
+      }
 
       // tự quay về trang chủ sau 15 giây, rê chuột / chạm vào thì tạm dừng
       (function () {
