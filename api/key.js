@@ -1,6 +1,6 @@
 const ALLOWED_HOST = "daiduong.baby";
 // luôn cho phép: localhost, 127.0.0.1, mạng LAN, và link preview *.vercel.app
-const LOCAL_RE = /^(localhost|127\.0\.0\.1|\[::1\]|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|[^.]+\.vercel\.app)$/;
+const LOCAL_RE = /^(localhost|127\.0\.0\.1|\[::1\]|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|[^.]+\.github\.io)$/;
 
 function hostOf(u) {
   try { return new URL(u).hostname.toLowerCase(); } catch (e) { return ""; }
